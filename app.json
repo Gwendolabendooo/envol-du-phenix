@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "envol-du-phenix",
+    "name": "L'Envol du Phénix",
     "slug": "envol-du-phenix",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -10,20 +10,34 @@
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#FFEAA7"
     },
+    "description": "Une mini-application React Native où vous guidez le phénix dans sa renaissance à travers une grille interactive.",
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "privacy": "public",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.phoenix.envol"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#FFEAA7"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "package": "com.phoenix.envol"
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "fb57321f-9668-4cff-bb4c-316420e62181"
+      }
     }
   }
 }
