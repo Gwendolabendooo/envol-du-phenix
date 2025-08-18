@@ -2,7 +2,7 @@
   "expo": {
     "name": "L'Envol du Phénix",
     "slug": "envol-du-phenix",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -20,7 +20,12 @@
     "privacy": "public",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.phoenix.envol"
+      "bundleIdentifier": "com.phoenix.envol",
+      "version": "1.0.1",
+      "buildNumber": "2",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
