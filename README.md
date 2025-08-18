@@ -122,35 +122,6 @@ export const DEFAULT_GAME_CONFIG: GameConfig = {
 
 **Note importante** : Ajustez `initialPawnPosition` selon la taille de votre grille pour positionner le phénix au démarrage.
 
-### Ajouter de Nouvelles Animations
-
-Étendez les animations dans `GameScreen.tsx` :
-
-```typescript
-// Exemple d'animation personnalisée pour les boutons
-const buttonScale = useRef(new Animated.Value(1)).current;
-
-const animateButton = () => {
-  Animated.sequence([
-    Animated.timing(buttonScale, {
-      toValue: 0.9,
-      duration: 100,
-      useNativeDriver: true,
-    }),
-    Animated.timing(buttonScale, {
-      toValue: 1.1,
-      duration: 150,
-      useNativeDriver: true,
-    }),
-    Animated.timing(buttonScale, {
-      toValue: 1,
-      duration: 100,
-      useNativeDriver: true,
-    }),
-  ]).start();
-};
-```
-
 ## 🎨 Thème Phoenix
 
 Le design utilise une palette de couleurs inspirée du phénix :
