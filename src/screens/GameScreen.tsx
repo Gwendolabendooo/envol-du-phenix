@@ -1,6 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { View, Text, StatusBar, ImageBackground, Animated, TouchableOpacity, Easing } from 'react-native';
-import { BlurView } from 'expo-blur';
+import React, { useEffect, useRef } from 'react';
+import { View, Text, StatusBar, ImageBackground, Animated, Easing } from 'react-native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Grid } from '../components/Grid';
 import { Button } from '../components/Button';
@@ -35,7 +34,7 @@ interface GameScreenProps {
 
 export const GameScreen: React.FC<GameScreenProps> = ({ navigation }) => {
   const { gameState, movePawn, resetGame, revealCurrentCell } = useGameLogic();
-  const { colors, isDark } = useTheme();
+  const { isDark } = useTheme();
 
   const fusionProgress = useRef(new Animated.Value(0)).current;
   const convergenceProgress = useRef(new Animated.Value(0)).current;
