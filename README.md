@@ -104,15 +104,23 @@ Action : Révéler la 9ème case → Victoire avec animations
 
 ### Changer la Taille de la Grille
 
-Modifiez `DEFAULT_GAME_CONFIG` dans `/src/types/game.ts` :
+La taille de la grille peut être facilement modifiée en éditant le fichier `src/types/game.ts`. 
+Modifiez les valeurs dans `DEFAULT_GAME_CONFIG` :
 
 ```typescript
 export const DEFAULT_GAME_CONFIG: GameConfig = {
-  gridWidth: 5,    // Changez ici pour une grille 5×5
-  gridHeight: 5,   // Changez ici pour une grille 5×5
-  initialPawnPosition: { x: 2, y: 2 }
+  gridWidth: 4,    // Largeur de la grille (nombre de colonnes)
+  gridHeight: 4,   // Hauteur de la grille (nombre de lignes)
+  initialPawnPosition: { x: 1, y: 1 } // Position de départ du phénix
 };
 ```
+
+**Exemples de configurations** :
+- `3x3` : Grille classique (par défaut)
+- `4x4` : Grille intermédiaire (16 cases à révéler)
+- `5x5` : Grille avancée (25 cases à révéler)
+
+**Note importante** : Ajustez `initialPawnPosition` selon la taille de votre grille pour positionner le phénix au démarrage.
 
 ### Ajouter de Nouvelles Animations
 
