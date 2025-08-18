@@ -6,7 +6,11 @@ Une mini-application React Native développée avec Expo et Tailwind CSS (native
 
 - **Écran d'accueil** avec titre et bouton "Commencer"
 - **Jeu de grille 3×3** avec un pion phénix mobile
-- **Système de points** : +1 point par déplacement
+- **Contrôles directionnels** : déplacement libre dans les 4 directions avec bouclage
+- **Système de révélation** : révélez les cases visitées avec le bouton œil central
+- **Condition de victoire** : révélez toutes les cases pour remporter le jeu
+- **Animations fluides** : effets visuels lors des interactions et de la victoire
+- **Mode sombre/clair** : basculement de thème avec persistance
 - **Interface hors ligne** : fonctionne sans connexion internet
 - **Design responsive** optimisé pour smartphones entrée/milieu de gamme
 
@@ -49,40 +53,51 @@ npm run web
 
 ```
 src/
-├── components/          # Composants réutilisables
-│   ├── Button.tsx      # Bouton stylisé avec variants
-│   ├── Grid.tsx        # Grille de jeu principale
-│   ├── Cell.tsx        # Cellule individuelle de la grille
-│   └── Pawn.tsx        # Pion du joueur (phénix)
-├── screens/            # Écrans de l'application
-│   ├── HomeScreen.tsx  # Écran d'accueil
-│   └── GameScreen.tsx  # Écran de jeu principal
-├── navigation/         # Configuration de navigation
-│   └── AppNavigator.tsx
-├── hooks/              # Logique métier
-│   └── useGameLogic.ts # Hook de gestion du jeu
-├── types/              # Définitions TypeScript
-│   └── game.ts         # Types du jeu
-└── assets/             # Ressources statiques
-    └── images/
-        └── background.png # Image de décor (placeholder)
+├── components/              # Composants réutilisables
+│   ├── Button.tsx          # Bouton stylisé avec variants et icônes Lucide
+│   ├── Grid.tsx            # Grille de jeu principale avec animations
+│   ├── Cell.tsx            # Cellule individuelle avec états révélés
+│   ├── Pawn.tsx            # Pion du joueur (phénix) avec design amélioré
+│   └── ThemeSwitch.tsx     # Commutateur thème sombre/clair
+├── screens/                # Écrans de l'application
+│   ├── HomeScreen.tsx      # Écran d'accueil avec thème adaptatif
+│   └── GameScreen.tsx      # Écran de jeu avec contrôles directionnels
+├── navigation/             # Configuration de navigation
+│   └── AppNavigator.tsx    # Navigation stack typée
+├── contexts/               # Contextes React
+│   └── ThemeContext.tsx    # Gestion globale du thème
+├── hooks/                  # Logique métier
+│   └── useGameLogic.ts     # Hook de gestion du jeu avec révélation
+├── types/                  # Définitions TypeScript
+│   └── game.ts             # Types du jeu et configuration
 ```
 
 ## 🎮 Logique de Jeu
 
-### Mouvement du Pion
+### Nouveau Système de Contrôle
 
-Le phénix se déplace selon un pattern de lecture :
-- **Horizontalement** : de gauche à droite
-- **Verticalement** : de haut en bas
-- **Bouclage** : retour en (0,0) après la dernière case
+Le jeu propose maintenant un contrôle directionnel complet :
 
-### Calcul de Position
+- **Contrôles directionnels** : 4 boutons (haut, bas, gauche, droite)
+- **Bouclage des bords** : le phénix traverse les bords de la grille
+- **Bouton révélation** : bouton œil central pour marquer les cases visitées
 
-```typescript
-// Exemple pour grille 3×3
-Position actuelle (2,1) → Prochaine position (0,2)
-Position actuelle (2,2) → Prochaine position (0,0) // Bouclage
+### Mécaniques de Jeu
+
+1. **Déplacement libre** : Naviguez dans toute la grille avec les flèches directionnelles
+2. **Révélation interactive** : Appuyez sur le bouton œil pour révéler la case actuelle
+3. **Condition de victoire** : Révélez les 9 cases de la grille pour gagner
+4. **Animations de victoire** : Effet de convergence et fusion lors de la réussite
+
+### Exemple de Partie
+
+```
+Départ : Position (0,0) - 0 cases révélées
+Action : Révéler → 1 case révélée
+Action : Déplacement droite → Position (0,1)  
+Action : Révéler → 2 cases révélées
+...
+Action : Révéler la 9ème case → Victoire avec animations
 ```
 
 ## ⚙️ Configuration et Extensions
@@ -99,15 +114,32 @@ export const DEFAULT_GAME_CONFIG: GameConfig = {
 };
 ```
 
-### Ajouter des Mouvements Diagonaux
+### Ajouter de Nouvelles Animations
 
-Étendez la fonction `calculateNextPosition` dans `useGameLogic.ts` :
+Étendez les animations dans `GameScreen.tsx` :
 
 ```typescript
-// Exemple pour mouvement diagonal
-const calculateDiagonalMovement = (pos: Position): Position => {
-  // Implémentation du mouvement diagonal
-  return { x: (pos.x + 1) % gridWidth, y: (pos.y + 1) % gridHeight };
+// Exemple d'animation personnalisée pour les boutons
+const buttonScale = useRef(new Animated.Value(1)).current;
+
+const animateButton = () => {
+  Animated.sequence([
+    Animated.timing(buttonScale, {
+      toValue: 0.9,
+      duration: 100,
+      useNativeDriver: true,
+    }),
+    Animated.timing(buttonScale, {
+      toValue: 1.1,
+      duration: 150,
+      useNativeDriver: true,
+    }),
+    Animated.timing(buttonScale, {
+      toValue: 1,
+      duration: 100,
+      useNativeDriver: true,
+    }),
+  ]).start();
 };
 ```
 
@@ -128,6 +160,9 @@ Le design utilise une palette de couleurs inspirée du phénix :
 - **nativewind** pour Tailwind CSS natif
 - **React Navigation** pour la navigation
 - **React Hooks** pour la gestion d'état
+- **Lucide React Native** pour les icônes vectorielles
+- **Expo BlurView** pour les effets de flou iOS/Android
+- **React Context** pour la gestion du thème global
 
 ## 📈 Optimisations Performances
 
@@ -141,13 +176,30 @@ Le design utilise une palette de couleurs inspirée du phénix :
 ### Extensions Prêtes à Implémenter
 
 1. **Grille Variable** : Support natif pour n×n grilles
-2. **Mouvements Avancés** : Diagonales, spirale, aléatoire
-3. **Multi-joueur** : Architecture prête pour plusieurs pions
+2. **Modes de Jeu** : Chronométré, nombre de mouvements limité
 4. **Effets Sonores** : Hooks audio intégrables
-5. **Animations** : Transitions de mouvement fluides
-6. **Mode Défi** : Timer, objectifs, power-ups
+5. **Animations Avancées** : Particules, transitions complexes
+6. **Sauvegarde** : Persistance des parties en cours
+7. **Niveaux** : Grilles de tailles différentes avec objectifs variés
 
-### Exemple d'Extension : Grille 5×5
+### Exemple d'Extension : Mode Chronométré
+
+```typescript
+// Dans useGameLogic.ts
+const [timer, setTimer] = useState<number>(60);
+const [isTimerActive, setIsTimerActive] = useState<boolean>(false);
+
+useEffect(() => {
+  if (isTimerActive && timer > 0) {
+    const interval = setInterval(() => {
+      setTimer(timer - 1);
+    }, 1000);
+    return () => clearInterval(interval);
+  }
+}, [isTimerActive, timer]);
+```
+
+### Exemple d'Extension : Grille 5×5 avec Thème
 
 ```typescript
 // Dans game.ts
@@ -157,15 +209,20 @@ export const LARGE_GAME_CONFIG: GameConfig = {
   initialPawnPosition: { x: 2, y: 2 } // Centre de la grille
 };
 
-// Dans GameScreen.tsx
-const { gameState, movePawn } = useGameLogic(LARGE_GAME_CONFIG);
+// Dans GameScreen.tsx avec thème
+const { gameState, revealCurrentCell } = useGameLogic(LARGE_GAME_CONFIG);
+const { colors, isDark } = useTheme();
 ```
 
 ## 🧪 Tests et Débogage
 
 ### Informations de Debug
 
-L'écran de jeu affiche la position actuelle du pion en bas de l'écran pour faciliter le développement.
+L'écran de jeu offre plusieurs outils pour le développement :
+- Position actuelle du pion visible en temps réel
+- État des cases révélées dans la console
+- Animations avec retour visuel pour les interactions
+- Mode développement avec logs détaillés
 
 ### Mode Développement
 
@@ -180,7 +237,3 @@ npm start -- --reset-cache
 ## 📄 Licence
 
 Projet éducatif - Utilisation libre pour apprentissage et démonstration.
-
----
-
-**Créé avec ❤️ et 🔥 par l'équipe Phoenix**
