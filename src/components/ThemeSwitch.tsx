@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { View, TouchableOpacity, Animated } from 'react-native';
-import { Sun, Moon } from 'lucide-react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../contexts/ThemeContext';
 
 interface ThemeSwitchProps {
@@ -67,18 +67,18 @@ export const ThemeSwitch: React.FC<ThemeSwitchProps> = () => {
           ]}
         >
           <View className="absolute left-1.5 top-1.5 w-5 h-5 items-center justify-center">
-            <Sun
+            <Ionicons
+              name="sunny"
               size={14}
               color={isDark ? '#94A3B8' : '#FFA500'}
-              fill={isDark ? 'transparent' : '#FFA500'}
             />
           </View>
 
           <View className="absolute right-1.5 top-1.5 w-5 h-5 items-center justify-center">
-            <Moon
+            <Ionicons
+              name="moon"
               size={14}
               color={isDark ? '#60A5FA' : '#94A3B8'}
-              fill={isDark ? '#60A5FA' : 'transparent'}
             />
           </View>
 

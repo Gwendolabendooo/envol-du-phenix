@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { TouchableOpacity, Text, View, TouchableOpacityProps, Animated, Platform } from 'react-native';
 import { BlurView } from 'expo-blur';
 import { useTheme } from '../contexts/ThemeContext';
-import { Play, ArrowUp, ArrowDown, ArrowLeft, ArrowRight, Eye, RotateCcw, ArrowLeft as BackIcon } from 'lucide-react-native';
+import { Ionicons, MaterialIcons } from '@expo/vector-icons';
 
 interface ButtonProps extends TouchableOpacityProps {
   title?: string;
@@ -29,25 +29,24 @@ export const Button: React.FC<ButtonProps> = ({
   const renderIcon = () => {
     const iconSize = variant === 'reveal' ? 30 : variant === 'directional' ? 24 : size === 'small' ? 18 : size === 'large' ? 22 : 20;
     const iconColor = getIconColor();
-    const strokeWidth = variant === 'directional' || variant === 'reveal' || icon === 'back' || icon === 'rotate' ? 3 : 2;
 
     switch (icon) {
       case 'play':
-        return <Play size={iconSize} color={iconColor} fill={iconColor} strokeWidth={strokeWidth} />;
+        return <Ionicons name="play" size={iconSize} color={iconColor} />;
       case 'up':
-        return <ArrowUp size={iconSize} color={iconColor} strokeWidth={strokeWidth} />;
+        return <Ionicons name="chevron-up" size={iconSize} color={iconColor} />;
       case 'down':
-        return <ArrowDown size={iconSize} color={iconColor} strokeWidth={strokeWidth} />;
+        return <Ionicons name="chevron-down" size={iconSize} color={iconColor} />;
       case 'left':
-        return <ArrowLeft size={iconSize} color={iconColor} strokeWidth={strokeWidth} />;
+        return <Ionicons name="chevron-back" size={iconSize} color={iconColor} />;
       case 'right':
-        return <ArrowRight size={iconSize} color={iconColor} strokeWidth={strokeWidth} />;
+        return <Ionicons name="chevron-forward" size={iconSize} color={iconColor} />;
       case 'eye':
-        return <Eye size={iconSize} color={iconColor} strokeWidth={strokeWidth} />;
+        return <Ionicons name="eye" size={iconSize} color={iconColor} />;
       case 'rotate':
-        return <RotateCcw size={iconSize} color={iconColor} strokeWidth={strokeWidth} />;
+        return <MaterialIcons name="refresh" size={iconSize} color={iconColor} />;
       case 'back':
-        return <BackIcon size={iconSize} color={iconColor} strokeWidth={strokeWidth} />;
+        return <Ionicons name="arrow-back" size={iconSize} color={iconColor} />;
       default:
         return null;
     }
@@ -237,7 +236,7 @@ export const Button: React.FC<ButtonProps> = ({
         >
           <View className="absolute left-2 w-10 h-10 rounded-full bg-white items-center justify-center border-2" 
                 style={{ borderColor: '#FFB366' }}>
-            <Play size={22} color="#FF8C42" fill="#FF8C42" strokeWidth={2} />
+            <Ionicons name="play" size={22} color="#FF8C42" />
           </View>
           
           <View className="flex-1 items-center pl-12">

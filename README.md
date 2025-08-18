@@ -54,7 +54,7 @@ npm run web
 ```
 src/
 ├── components/              # Composants réutilisables
-│   ├── Button.tsx          # Bouton stylisé avec variants et icônes Lucide
+│   ├── Button.tsx          # Bouton stylisé avec variants et icônes Expo
 │   ├── Grid.tsx            # Grille de jeu principale avec animations
 │   ├── Cell.tsx            # Cellule individuelle avec états révélés
 │   ├── Pawn.tsx            # Pion du joueur (phénix) avec design amélioré
@@ -168,7 +168,7 @@ Le design utilise une palette de couleurs inspirée du phénix :
 - **nativewind** pour Tailwind CSS natif
 - **React Navigation** pour la navigation
 - **React Hooks** pour la gestion d'état
-- **Lucide React Native** pour les icônes vectorielles
+- **Expo Vector Icons** pour les icônes vectorielles stables
 - **Expo BlurView** pour les effets de flou iOS/Android
 - **React Context** pour la gestion du thème global
 
