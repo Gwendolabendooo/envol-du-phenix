@@ -15,26 +15,13 @@ export const ThemeSwitch: React.FC<ThemeSwitchProps> = () => {
 
   useEffect(() => {
     Animated.timing(switchAnimation, {
-      toValue: isDark ? 1 : 0,
+      toValue: isDark ? .85 : 0,
       duration: 300,
       useNativeDriver: true,
     }).start();
   }, [isDark, switchAnimation]);
 
   const handleToggle = () => {
-    Animated.sequence([
-      Animated.timing(scaleAnimation, {
-        toValue: 0.95,
-        duration: 100,
-        useNativeDriver: true,
-      }),
-      Animated.timing(scaleAnimation, {
-        toValue: 1,
-        duration: 100,
-        useNativeDriver: true,
-      }),
-    ]).start();
-
     setThemeMode(isDark ? 'light' : 'dark');
   };
 

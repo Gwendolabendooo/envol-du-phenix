@@ -111,7 +111,7 @@ export const Button: React.FC<ButtonProps> = ({
     if (variant === 'secondary') {
       return {
         ...themeStyles,
-        backgroundColor: isDark ? 'rgba(0, 0, 0, 0.8)' : 'rgba(255, 255, 255, 0.95)',
+        backgroundColor: isDark ? 'rgba(0, 0, 0, 1)' : 'rgba(255, 255, 255, 0.95)',
         borderColor: isDark ? 'rgba(0, 0, 0, 0.8)' : 'rgba(255, 255, 255, 0.95)',
         borderWidth: isDark ? 0 : 2,
       };
@@ -148,7 +148,7 @@ export const Button: React.FC<ButtonProps> = ({
         : (isPressed ? 'rgba(255, 193, 7, 1.0)' : 'rgba(255, 193, 7, 0.8)');
       
       const fallbackBg = Platform.OS === 'android'
-        ? (isDark ? 'rgba(255, 230, 109, 0.2)' : 'rgba(255, 193, 7, 0.3)')
+        ? (isDark ? 'rgba(101, 67, 0, 1)' : 'rgba(255, 197, 82, 1)')
         : 'transparent';
       
       return {
@@ -290,7 +290,6 @@ export const Button: React.FC<ButtonProps> = ({
           },
           style
         ]}
-        activeOpacity={0.8}
         onPress={handlePress}
         onPressIn={() => (variant === 'directional' || variant === 'reveal') && setIsPressed(true)}
         onPressOut={() => (variant === 'directional' || variant === 'reveal') && setIsPressed(false)}

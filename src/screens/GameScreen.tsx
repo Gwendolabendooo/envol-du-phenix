@@ -171,19 +171,13 @@ export const GameScreen: React.FC<GameScreenProps> = ({ navigation }) => {
               onPress={handleMoveLeft}
               disabled={gameState.isGameWon}
             />
-
-            <Animated.View
-              style={{
-                transform: [{ scale: revealButtonScale }]
-              }}
-            >
+            
               <Button
                 icon="eye"
                 variant="reveal"
                 onPress={handleReveal}
                 disabled={gameState.isGameWon}
               />
-            </Animated.View>
 
             <Button
               icon="right"
